@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# Vector DB & Storage
+data/
+chroma_db/
+*.chroma
+*.db
+*.sqlite3
+
+# Environment variables & Secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Node / Frontend
+node_modules/
+.next/
+out/
+dist/
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

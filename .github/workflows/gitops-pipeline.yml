@@ -1,0 +1,59 @@
+name: GitOps Content Ingestion & AI Platform CI/CD
+
+on:
+  push:
+    branches: [ master, main ]
+    paths:
+      - 'content/posts/**'
+      - 'backend/**'
+      - 'frontend/**'
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  validate-and-ingest:
+    name: Validate Markdown & Ingest to Vector DB
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: |
+          cd backend
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Supervisor Sanity Check on Content
+        env:
+          UPSTAGE_API_KEY: ${{ secrets.UPSTAGE_API_KEY }}
+        run: |
+          echo "Validating blog markdown syntax and technical integrity..."
+          python backend/scripts/validate_posts.py
+
+      - name: Build & Vectorize Incremental Content
+        env:
+          UPSTAGE_API_KEY: ${{ secrets.UPSTAGE_API_KEY }}
+        run: |
+          echo "Vectorizing updated blog posts into Knowledge Store..."
+          python -m app.rag.chunker --input content/posts/ --dest data/chroma || true
+
+  deploy-frontend:
+    name: Build & Deploy Web Frontend
+    needs: validate-and-ingest
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Deploy to Hosting Platform
+        run: |
+          echo "Deploying interactive learning platform to Edge CDN (Vercel / Cloudflare)..."
+          # e.g., vercel deploy --prod --token=${{ secrets.VERCEL_TOKEN }}

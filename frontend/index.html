@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Creator Lab - 블로그 기반 지능형 교육 플랫폼</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="logo-area">
+      <div class="logo-badge">AI Edu Lab</div>
+      <h1>블로그 기반 1:1 대화형 학습 플랫폼</h1>
+    </div>
+    
+    <div class="header-controls">
+      <!-- Hardware Tier Switcher Selector -->
+      <div class="tier-selector-container">
+        <label for="hardware-tier-select">하드웨어/모델 엔진:</label>
+        <select id="hardware-tier-select">
+          <option value="local_7b" selected>Tier 1: 로컬 PC (Qwen 7B 4-bit)</option>
+          <option value="mid_gpu">Tier 2: GPU Server (Qwen 32B/72B)</option>
+          <option value="dgx_spark">Tier 3: DGX Spark (DeepSeek-R1 / Cluster)</option>
+        </select>
+      </div>
+      <div id="connection-badge" class="badge badge-success">● 시스템 정상 가동</div>
+    </div>
+  </header>
+
+  <!-- Main Split Layout -->
+  <main class="main-container">
+    <!-- Left Column: Blog Posts & Curriculum -->
+    <section class="blog-section">
+      <div class="section-header">
+        <h2>📚 크리에이터 기술 지식 베이스</h2>
+        <span class="post-count-badge" id="post-count">2개 포스팅 로드됨</span>
+      </div>
+
+      <div class="post-list" id="post-list">
+        <!-- Dynamically rendered posts list -->
+      </div>
+
+      <article class="post-content-view" id="post-content-view">
+        <div class="placeholder-text">왼쪽에서 블로그 글을 선택하면 본문이 표시됩니다.</div>
+      </article>
+    </section>
+
+    <!-- Right Column: Interactive AI Tutor & Upstage Supervisor HUD -->
+    <section class="tutor-section">
+      <div class="tutor-header">
+        <div class="tutor-info">
+          <h2>🤖 24시간 1:1 AI 튜터</h2>
+          <p id="tutor-status-desc">크리에이터의 블로그 포스팅을 기반으로 답변합니다.</p>
+        </div>
+        
+        <!-- Upstage Supervisor HUD Indicator -->
+        <div class="supervisor-hud" id="supervisor-hud">
+          <div class="hud-title">🛡️ Upstage Supervisor HUD</div>
+          <div class="hud-status" id="hud-status">Groundedness: 대기 중</div>
+        </div>
+      </div>
+
+      <!-- Chat Messages Container -->
+      <div class="chat-history" id="chat-history">
+        <div class="message bot-message">
+          <div class="msg-avatar">AI</div>
+          <div class="msg-body">
+            <p>반갑습니다! 크리에이터의 블로그 지식을 바탕으로 학습을 돕는 1:1 AI 튜터입니다.</p>
+            <p>블로그 내용 중 궁금한 점을 질문하시면 즉시 설명해 드리고, <strong>업스테이지 관리감독 에이전트</strong>가 답변의 정확도를 실시간 검증합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Input Form -->
+      <form class="chat-input-area" id="chat-form">
+        <input 
+          type="text" 
+          id="chat-input" 
+          placeholder="예: RAG의 시맨틱 청킹 방식과 장점을 설명해줘..." 
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="send-btn">질문하기</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
