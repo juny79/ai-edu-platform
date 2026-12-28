@@ -1,6 +1,9 @@
-import os
+from pathlib import Path
 from pydantic_settings import BaseSettings
 from typing import Literal
+
+# 실행 위치와 무관하게 저장소 루트를 기준으로 경로를 잡습니다.
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 class Settings(BaseSettings):
     APP_NAME: str = "AI Education Platform"
@@ -28,11 +31,11 @@ class Settings(BaseSettings):
     UPSTAGE_GROUNDEDNESS_THRESHOLD: float = 0.75
     
     # Storage & Posts
-    POSTS_DIR: str = "./content/posts"
-    VECTOR_DB_DIR: str = "./data/chroma"
+    POSTS_DIR: str = str(PROJECT_ROOT / "content" / "posts")
+    VECTOR_DB_DIR: str = str(PROJECT_ROOT / "data" / "chroma")
 
     class Config:
-        env_file = ".env"
+        env_file = PROJECT_ROOT / ".env"
         extra = "ignore"
 
 settings = Settings()
