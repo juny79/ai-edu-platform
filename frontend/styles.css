@@ -313,6 +313,12 @@ body {
   border: 1px solid #c7d2fe;
 }
 
+.supervisor-badge-tag.not-approved {
+  background: #fffbeb;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
 /* Chat Input */
 .chat-input-area {
   padding: 16px 20px;

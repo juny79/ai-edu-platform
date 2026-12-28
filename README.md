@@ -26,7 +26,7 @@
    - 런타임에 코드 변경 없이 환경변수 및 API 설정만으로 즉시 모델 전환 지원.
 
 2. **Upstage Supervisor & Evaluator Agent**
-   - **Groundedness Check API**: AI 튜터의 답변이 블로그 원문에 기반했는지 0~100% 신뢰도로 실시간 감사.
+   - **Groundedness Check API**: AI 튜터의 답변이 블로그 원문에 근거하는지 확인. API 키가 없거나 호출에 실패하면 "검증 안 됨"으로 표시.
    - **Document AI / Layout Analysis**: 마크다운, 표, 다이어그램을 원형 그대로 보존하는 청킹 지원.
 
 3. **GitOps 기반 사이트화 & CI/CD**

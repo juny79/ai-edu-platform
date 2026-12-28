@@ -27,8 +27,7 @@ class Settings(BaseSettings):
     
     # Upstage API (Supervisor & Evaluator Agent)
     UPSTAGE_API_KEY: str = ""
-    UPSTAGE_BASE_URL: str = "https://api.upstage.ai/v1/solar"
-    UPSTAGE_GROUNDEDNESS_THRESHOLD: float = 0.75
+    UPSTAGE_BASE_URL: str = "https://api.upstage.ai/v1"
     
     # Storage & Posts
     POSTS_DIR: str = str(PROJECT_ROOT / "content" / "posts")

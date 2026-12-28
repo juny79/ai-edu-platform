@@ -6,6 +6,7 @@ from pydantic import BaseModel
 from typing import List, Optional, Dict, Any
 
 from app.config import settings
+from app.llm.base import LLMUnavailableError
 from app.llm.factory import LLMFactory
 from app.supervisor.evaluator import SupervisorAuditor
 from app.rag.retriever import BlogRetriever
@@ -103,11 +104,13 @@ async def chat_with_tutor(req: ChatRequest):
     ]
 
     # 4. LLM 답변 생성
-    tutor_draft_answer = await llm_client.generate_response(messages)
+    try:
+        tutor_draft_answer = await llm_client.generate_response(messages)
+    except LLMUnavailableError as e:
+        raise HTTPException(status_code=503, detail=str(e))
 
-    # 5. Upstage Supervisor Agent 검증 (할루시네이션 및 교육 적합도 감사)
+    # 5. Upstage Supervisor Agent 검증 (블로그 원문 근거 확인)
     audit_result = await auditor.audit_tutor_response(
-        user_query=req.query,
         retrieved_contexts=retrieval_data["raw_chunks"],
         tutor_draft_answer=tutor_draft_answer
     )
