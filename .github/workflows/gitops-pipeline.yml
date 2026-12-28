@@ -39,10 +39,11 @@ jobs:
 
       - name: Build & Vectorize Incremental Content
         env:
+          PYTHONPATH: backend
           UPSTAGE_API_KEY: ${{ secrets.UPSTAGE_API_KEY }}
         run: |
           echo "Vectorizing updated blog posts into Knowledge Store..."
-          python -m app.rag.chunker --input content/posts/ --dest data/chroma || true
+          python -m app.rag.chunker --input content/posts/ --dest data/chroma
 
   deploy-frontend:
     name: Build & Deploy Web Frontend
