@@ -75,7 +75,7 @@ def build_index(input_dir: str, dest_dir: str) -> int:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Chunk blog posts into a JSON index")
-    parser.add_argument("--input", default="content/posts", help="Directory of markdown posts")
+    parser.add_argument("--input", default="content/notes", help="Directory of markdown posts")
     parser.add_argument("--dest", default="data/chroma", help="Directory to write chunks.json to")
     args = parser.parse_args()
 

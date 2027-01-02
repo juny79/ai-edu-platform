@@ -1,0 +1,6 @@
+id: c502
+level: 5
+title: "모델 서빙과 최적화"
+outcome: 부하 시험 결과가 있는 서버
+prerequisites: [c401, c404]
+summary: 모델을 빠르고 안정적으로 제공하고 비용을 줄입니다.

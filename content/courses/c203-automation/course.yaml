@@ -1,0 +1,6 @@
+id: c203
+level: 2
+title: "코딩 없이 업무 자동화"
+outcome: 자동화 흐름 1개
+prerequisites: [c201]
+summary: 반복하는 일을 찾아 자동으로 처리되게 만듭니다.

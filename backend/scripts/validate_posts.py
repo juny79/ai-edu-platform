@@ -2,7 +2,7 @@ import os
 import sys
 import glob
 
-def validate_markdown_posts(posts_dir: str = "content/posts"):
+def validate_markdown_posts(posts_dir: str = "content/notes"):
     if not os.path.exists(posts_dir):
         print(f"[Error] Posts directory {posts_dir} does not exist.")
         sys.exit(1)

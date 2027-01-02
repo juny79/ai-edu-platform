@@ -4,7 +4,7 @@ on:
   push:
     branches: [ master, main ]
     paths:
-      - 'content/posts/**'
+      - 'content/notes/**'
       - 'backend/**'
       - 'frontend/**'
   pull_request:
@@ -37,13 +37,18 @@ jobs:
           echo "Validating blog markdown syntax and technical integrity..."
           python backend/scripts/validate_posts.py
 
+      - name: Run Backend Tests
+        env:
+          PYTHONPATH: backend
+        run: python -W ignore -m unittest discover -s backend/tests -v
+
       - name: Build & Vectorize Incremental Content
         env:
           PYTHONPATH: backend
           UPSTAGE_API_KEY: ${{ secrets.UPSTAGE_API_KEY }}
         run: |
           echo "Vectorizing updated blog posts into Knowledge Store..."
-          python -m app.rag.chunker --input content/posts/ --dest data/chroma
+          python -m app.rag.chunker --input content/notes/ --dest data/chroma
 
   deploy-frontend:
     name: Build & Deploy Web Frontend

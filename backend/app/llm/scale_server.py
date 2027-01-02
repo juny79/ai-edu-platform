@@ -1,4 +1,3 @@
-import httpx
 from typing import List, Dict, Any, AsyncGenerator
 from app.llm.base import BaseLLMClient
 from app.config import settings
@@ -24,19 +23,7 @@ class ScaleServerLLMClient(BaseLLMClient):
             "max_tokens": kwargs.get("max_tokens", 2048),
             "stream": False
         }
-        try:
-            async with httpx.AsyncClient(timeout=120.0) as client:
-                response = await client.post(url, headers=headers, json=payload)
-                if response.status_code == 200:
-                    data = response.json()
-                    return data["choices"][0]["message"]["content"]
-                else:
-                    return f"[DGX 고성능 추론 응답 오류: HTTP {response.status_code}]"
-        except Exception as e:
-            return (
-                f"[{self.tier_name} - High Performance Serving Mode]\n\n"
-                f"초고속 고사양 분산 추론 엔진 ({self.model_name}) 활성화 상태입니다."
-            )
+        return await self._request_completion(url, payload, timeout=120.0, headers=headers)
 
     async def generate_stream(self, messages: List[Dict[str, str]], **kwargs) -> AsyncGenerator[str, None]:
         full_res = await self.generate_response(messages, **kwargs)

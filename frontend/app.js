@@ -10,6 +10,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const chatInput = document.getElementById('chat-input');
   const sendBtn = document.getElementById('send-btn');
 
+  const AUDIT_LABELS = {
+    APPROVED: '원문 근거 확인됨',
+    FLAGGED_WITH_WARNING: '근거 확인 어려움',
+    UNVERIFIED: '검증 안 됨'
+  };
+
   let postsData = [];
 
   // 1. Initial Data Fetching
@@ -110,13 +116,15 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Update HUD
         const audit = data.supervisor_audit;
-        const gScore = audit.groundedness ? audit.groundedness.score : 0.95;
-        hudStatusEl.textContent = `Groundedness: ${gScore * 100}% (${audit.status})`;
+        hudStatusEl.textContent = `Groundedness: ${AUDIT_LABELS[audit.status]}`;
       } else {
-        appendMessage('bot', '오류가 발생했습니다. 잠시 후 다시 시도해주세요.');
+        const error = await res.json().catch(() => ({}));
+        appendMessage('bot', typeof error.detail === 'string' ? error.detail : '오류가 발생했습니다. 잠시 후 다시 시도해주세요.');
+        hudStatusEl.textContent = 'Groundedness: 답변 없음';
       }
     } catch (err) {
       appendMessage('bot', '서버와 통신할 수 없습니다.');
+      hudStatusEl.textContent = 'Groundedness: 답변 없음';
     } finally {
       sendBtn.disabled = false;
       sendBtn.textContent = '질문하기';
@@ -157,8 +165,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // If Supervisor Audit exists
     if (audit) {
       const badge = document.createElement('div');
-      badge.className = 'supervisor-badge-tag';
-      badge.textContent = `🛡️ Upstage Supervisor: ${audit.status} (신뢰도: ${audit.groundedness.score * 100}%)`;
+      badge.className = `supervisor-badge-tag ${audit.status === 'APPROVED' ? '' : 'not-approved'}`;
+      badge.textContent = `🛡️ Upstage Supervisor: ${AUDIT_LABELS[audit.status]}`;
+      if (audit.warning) badge.title = audit.warning;
       body.appendChild(badge);
     }
 
