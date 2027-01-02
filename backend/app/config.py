@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     UPSTAGE_JUDGE_MODEL: str = "solar-mini-4-5"
     
     # Storage & Posts
-    POSTS_DIR: str = str(PROJECT_ROOT / "content" / "posts")
+    POSTS_DIR: str = str(PROJECT_ROOT / "content" / "notes")
     VECTOR_DB_DIR: str = str(PROJECT_ROOT / "data" / "chroma")
 
     class Config:
