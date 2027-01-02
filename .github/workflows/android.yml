@@ -1,0 +1,64 @@
+name: Android 앱 시험
+
+on:
+  push:
+    branches: [main, 'feat/android-**']
+    paths: ['apps/**', 'content/**', '.github/workflows/android.yml']
+  pull_request:
+    branches: [main]
+    paths: ['apps/**', 'content/**', '.github/workflows/android.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/*/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: 웹 빌드
+        working-directory: apps/web
+        run: npm ci && npm run build
+      - name: 웹 파일을 앱에 담기
+        run: npm ci && npm run sync
+      - name: 앱 빌드
+        working-directory: apps/mobile/android
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon assembleDebug 2>&1 | tee build.log || {
+            echo "::error::$(tail -60 build.log | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"
+            exit 1
+          }
+      - name: 에뮬레이터 가속 켜기
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: 에뮬레이터에서 레슨 열기
+        uses: reactivecircus/android-emulator-runner@e93c997dcab69054e999e3924af3d21c4a736e13 # v2.9.0
+        with:
+          api-level: 36
+          arch: x86_64
+          profile: pixel_6
+          working-directory: apps/mobile
+          script: npm run test:android
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-trial
+          path: |
+            apps/mobile/screenshots
+            apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk
