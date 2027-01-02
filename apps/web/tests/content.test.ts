@@ -21,7 +21,7 @@ const LESSON = "courses/c401-rag/lessons/01-why-rag";
 
 function edit(file: string, from: string | RegExp, to: string) {
   const full = path.join(dir, file);
-  const before = fs.readFileSync(full, "utf8");
+  const before = fs.readFileSync(full, "utf8").replaceAll("\r\n", "\n");
   const changed = before.replace(from, to);
   assert.notEqual(changed, before, "바꿀 내용을 찾지 못했습니다");
   fs.writeFileSync(full, changed);
