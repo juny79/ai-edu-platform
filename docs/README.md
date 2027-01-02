@@ -10,7 +10,7 @@
 | 교육과정 계획서 | [v2.0](content-plan/v2.0.md) ([이력](content-plan/README.md)) | 확정 | 무엇을 가르치나? |
 | 시스템 설계서 | [v1.1](system-design/v1.1.md) ([v1.0](system-design/v1.0.md)) | 확정 | 어떻게 만드나? |
 | 개발 로드맵 | [v1.0](roadmap/v1.0.md) | 확정 | 어떤 순서로 만드나? |
-| 진행 보고서 | [R002](progress/R002-web-skeleton.md) ([목록](progress/README.md)) | 기록 | 지금까지 무엇을 했나? |
+| 진행 보고서 | [R003](progress/R003-android-trial.md) ([목록](progress/README.md)) | 기록 | 지금까지 무엇을 했나? |
 
 처음 읽는다면 로드맵과 최신 진행 보고서부터 보세요.
 

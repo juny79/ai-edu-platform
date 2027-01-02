@@ -9,6 +9,7 @@ AI를 처음 쓰는 사람부터 모델을 다루는 개발자까지, 단계별�
 | 폴더 | 내용 |
 |---|---|
 | `apps/web/` | 학습 화면 (Next.js, 정적 파일로 내보냄) |
+| `apps/mobile/` | Android 앱 (Capacitor). 웹 화면을 담은 시험 단계 |
 | `content/courses/` | 코스와 레슨 |
 | `content/notes/` | 실무 노트. 레슨을 보충하는 블로그 글 |
 | `content/paths.yaml` | 목표별 학습 경로 |
