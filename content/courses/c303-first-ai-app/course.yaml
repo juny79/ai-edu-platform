@@ -1,0 +1,6 @@
+id: c303
+level: 3
+title: "AI API로 첫 앱 만들기"
+outcome: 명령줄 AI 도우미
+prerequisites: [c301]
+summary: AI 모델을 API로 불러 작은 프로그램에 연결합니다.

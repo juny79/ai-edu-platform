@@ -1,0 +1,6 @@
+id: c302
+level: 3
+title: "데이터와 머신러닝 기초"
+outcome: 예측 모델과 평가표
+prerequisites: [c301]
+summary: 데이터로 예측 모델을 만들고 얼마나 맞는지 평가합니다.

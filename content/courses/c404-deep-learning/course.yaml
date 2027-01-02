@@ -1,0 +1,6 @@
+id: c404
+level: 4
+title: "딥러닝과 트랜스포머"
+outcome: 직접 학습한 작은 모델
+prerequisites: [c302]
+summary: 신경망의 원리부터 작은 언어 모델 학습까지 직접 해 봅니다.

@@ -1,0 +1,6 @@
+id: c501
+level: 5
+title: "모델 미세조정"
+outcome: 조정 전후 비교 보고서
+prerequisites: [c403, c404]
+summary: 모델을 목적에 맞게 조정하고 효과를 비교합니다.

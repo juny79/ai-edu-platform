@@ -1,0 +1,6 @@
+id: c402
+level: 4
+title: "AI 에이전트 만들기"
+outcome: 도구를 쓰는 에이전트
+prerequisites: [c303]
+summary: AI가 도구를 골라 여러 단계의 일을 처리하게 만듭니다.

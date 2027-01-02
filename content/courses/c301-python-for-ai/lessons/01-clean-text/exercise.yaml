@@ -1,0 +1,41 @@
+prompt: |
+  아래 코드의 `____`를 채워 세 답을 모두 `chatgpt`로 바꿔 보세요. 마지막 두 줄이 모두 `True`이면 성공입니다.
+
+  ```python
+  a = "ChatGPT"
+  b = "  chatgpt"
+  c = "Chat GPT "
+
+  a = a.____
+  b = b.____
+  c = c.____
+
+  print(a == b)
+  print(b == c)
+  ```
+hints:
+  - 세 값이 `chatgpt`와 어떻게 다른지 하나씩 적어 보세요. 대소문자인가요, 앞뒤 공백인가요, 가운데 공백인가요?
+  - "`.strip()`은 앞뒤 공백만 없앱니다. `Chat`과 `GPT` 사이의 공백에는 다른 기능이 필요합니다."
+  - '가운데 공백은 `.replace(" ", "")`로 없앨 수 있습니다. 공백을 빈 글자로 바꾼다는 뜻입니다.'
+solution: |
+  ```python
+  a = "ChatGPT"
+  b = "  chatgpt"
+  c = "Chat GPT "
+
+  a = a.lower()
+  b = b.strip()
+  c = c.replace(" ", "").lower()
+
+  print(a == b)
+  print(b == c)
+  ```
+
+  ```output
+  True
+  True
+  ```
+
+  실제 설문에서는 누가 어떻게 적을지 모르므로 세 값 모두에 `.replace(" ", "").lower()`를 똑같이 적용하는 편이 안전합니다.
+
+  다만 공백을 모두 없애면 `machine learning`도 `machinelearning`이 됩니다. 정리 규칙은 데이터에 맞게 정해야 합니다.

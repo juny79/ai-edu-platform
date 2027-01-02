@@ -1,0 +1,6 @@
+id: c503
+level: 5
+title: "AI 보안과 안전 운영"
+outcome: 위험 분석과 방어 시험
+prerequisites: [c402, c403]
+summary: AI 서비스가 공격받는 방식을 알고 막습니다.

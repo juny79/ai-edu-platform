@@ -1,0 +1,21 @@
+- id: q1
+  question: '`len(" AI ")`의 결과는 무엇인가요? 따옴표 안에는 AI 앞뒤로 공백이 한 칸씩 있습니다.'
+  options: ["2", "3", "4"]
+  answer: 3
+  explanation: 글자 두 개와 공백 두 칸을 모두 세어 4입니다.
+- id: q2
+  question: '`name = " Kim "` 다음 줄에 `name.strip()`만 썼습니다. 이제 `name`의 값은 무엇인가요?'
+  options:
+    - 앞뒤 공백이 그대로 있는 Kim
+    - 공백이 없는 Kim
+    - 아무 글자도 없는 빈 문자열
+  answer: 1
+  explanation: 문자열 기능은 원래 값을 바꾸지 않습니다. 바꾸려면 `name = name.strip()`처럼 결과를 다시 담아야 합니다.
+- id: q3
+  question: '`"Deep Learning "`을 `"deep learning"`으로 바꾸려면 무엇을 써야 하나요?'
+  options:
+    - '`.replace(" ", "").lower()`'
+    - '`.strip().lower()`'
+    - '`.strip()`'
+  answer: 2
+  explanation: 맨 뒤 공백은 없애고 가운데 공백은 남겨야 하므로 `.strip()`이 맞습니다. 그다음 `.lower()`로 소문자로 바꿉니다.

@@ -1,0 +1,13 @@
+# 목표별 학습 경로. steps는 추천 순서이며 반드시 지킬 필요는 없습니다.
+- id: everyday
+  title: 일상과 업무에서 잘 쓰기
+  audience: 코딩을 몰라도 됩니다
+  steps: [c101, c102, c201, c202, c203]
+- id: builder
+  title: AI 서비스 개발자 되기
+  audience: 프로그래밍을 처음부터 배웁니다
+  steps: [c301, c303, c401, c402, c403]
+- id: model
+  title: 모델을 깊이 다루기
+  audience: 수학과 개발을 함께 배웁니다
+  steps: [c301, c302, c404, c303, c401, c403, c501, c502]

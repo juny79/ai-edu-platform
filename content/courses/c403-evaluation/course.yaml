@@ -1,0 +1,6 @@
+id: c403
+level: 4
+title: "AI 서비스 평가하기"
+outcome: 평가 세트와 자동 평가
+prerequisites: [c401]
+summary: 좋아졌는지를 느낌이 아니라 측정으로 확인합니다.
