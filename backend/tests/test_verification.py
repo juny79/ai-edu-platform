@@ -14,6 +14,10 @@ def completion(text):
     return httpx.Response(200, json={"choices": [{"message": {"content": text}}]})
 
 
+def verdict(value):
+    return completion(json.dumps({"verdict": value}))
+
+
 def refuse(request):
     raise httpx.ConnectError("refused", request=request)
 
@@ -46,9 +50,9 @@ class VerificationTest(unittest.TestCase):
         self.assertEqual(self.upstage_requests, [])
 
     def test_verdicts(self):
-        self.assertEqual(self.status(lambda r: completion("grounded")), "APPROVED")
-        self.assertEqual(self.status(lambda r: completion("notGrounded")), "FLAGGED_WITH_WARNING")
-        self.assertEqual(self.status(lambda r: completion("notSure")), "FLAGGED_WITH_WARNING")
+        self.assertEqual(self.status(lambda r: verdict("grounded")), "APPROVED")
+        self.assertEqual(self.status(lambda r: verdict("notGrounded")), "FLAGGED_WITH_WARNING")
+        self.assertEqual(self.status(lambda r: verdict("notSure")), "FLAGGED_WITH_WARNING")
 
     def test_upstage_failures_are_unverified(self):
         for failure in (
@@ -56,19 +60,22 @@ class VerificationTest(unittest.TestCase):
             lambda r: httpx.Response(404, text="404 page not found"),
             lambda r: httpx.Response(200, text="not json"),
             lambda r: httpx.Response(200, json={"choices": []}),
-            lambda r: completion("something else"),
+            lambda r: completion("grounded"),
+            lambda r: completion(None),
+            lambda r: completion("[]"),
+            lambda r: verdict("something else"),
         ):
             self.assertEqual(self.status(failure), "UNVERIFIED")
 
     def test_upstage_request_format(self):
-        self.status(lambda r: completion("grounded"))
+        self.status(lambda r: verdict("grounded"))
         request = self.upstage_requests[0]
         body = json.loads(request.content)
         self.assertEqual(str(request.url), "https://api.upstage.ai/v1/chat/completions")
-        self.assertEqual(body["model"], "groundedness-check")
-        self.assertEqual([m["role"] for m in body["messages"]], ["user", "assistant"])
-        self.assertIn("청킹", body["messages"][0]["content"])
-        self.assertEqual(body["messages"][1]["content"], "답변")
+        self.assertEqual(body["model"], main.settings.UPSTAGE_JUDGE_MODEL)
+        self.assertEqual([m["role"] for m in body["messages"]], ["system", "user"])
+        self.assertIn("청킹", body["messages"][1]["content"])
+        self.assertIn("<answer>\n답변\n</answer>", body["messages"][1]["content"])
 
     def test_llm_failures_return_503(self):
         failures = (
@@ -79,7 +86,7 @@ class VerificationTest(unittest.TestCase):
         )
         for tier in ("local_7b", "dgx_spark"):
             for failure in failures:
-                res = self.ask(failure, lambda r: completion("grounded"), tier)
+                res = self.ask(failure, lambda r: verdict("grounded"), tier)
                 self.assertEqual(res.status_code, 503)
                 self.assertNotIn("answer", res.json())
                 self.assertEqual(self.upstage_requests, [])
